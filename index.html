@@ -91,11 +91,25 @@
       padding: 0.25rem 0.5rem;
     }
 
-    .swatch-btn {
-      width: 16px;
-      height: 16px;
+    .filter-btn {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      background: var(--bg-card);
+      color: var(--text-main);
       border: 1px solid var(--border-color);
+      padding: 0.2rem 0.5rem;
       cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--border-color);
+      color: #ffffff;
+    }
+
+    /* Hide filtered elements smoothly */
+    .project-card.hidden {
+      display: none !important;
     }
 
     main {
@@ -266,9 +280,10 @@
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <div class="swatch-picker">
-        <span style="font-size: 0.75rem; font-weight:700;">THEME:</span>
-        <div class="swatch-btn" style="background: #2563eb;" onclick="setTheme('default')" title="Blue / Red"></div>
-        <div class="swatch-btn" style="background: #059669;" onclick="setTheme('emerald-amber')" title="Emerald / Amber"></div>
+        <span style="font-size: 0.75rem; font-weight:700; margin-right: 0.25rem;">VIEW:</span>
+        <button class="filter-btn active" onclick="filterProjects('all', this)">ALL</button>
+        <button class="filter-btn" onclick="filterProjects('ds', this)">DATA SCIENCE</button>
+        <button class="filter-btn" onclick="filterProjects('psych', this)">PSYCHOLOGY</button>
       </div>
     </nav>
   </header>
@@ -277,9 +292,10 @@
     <!-- HERO -->
     <section class="hero">
       <span class="hero-tag">About Me</span>
-      <p class="hero-title">Quantitative Analysis, Spatial Modeling & Machine Learning </p>
+      <p class="hero-title">Quantitative Analysis, Functional Programming & Machine Learning </p>
       <p class="hero-bio">
-        I study Statistical & Data Sciences and Psychology at Smith College, graduating in May of 2028. I am passionate about precise statistical modeling and its real world applications, including machine learning. I understand modeling as a powerful tool to manipulate. Through my work as a research assistant, I have applied statistical content to 
+        I study Statistical & Data Sciences and Psychology at Smith College, graduating in May of 2028. I am passionate about precise statistical modeling and its real world applications, including machine learning. 
+        As a research assistant on multiple interdisciplinary projects, I prioritize reproducible statistical pathways built with integrity. In my own work, I enjoy using modeling to capture my own life, such as through a tensor-based algorithm which recommends me outfits from my own closet.
       </p>
 
       <!-- SOCIAL / CONTACT LINKS -->
@@ -292,7 +308,7 @@
            style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--accent); color: #ffffff; font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: opacity 0.2s;">
           LinkedIn &rarr;
         </a>
-        <a href="https://seethesparkle-theta.vercel.app/" target="_blank" rel="noopener noreferrer" 
+        <a href="https://github.com/zcalhoun-ui/ApalePy" target="_blank" rel="noopener noreferrer" 
            style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s;">
           Currently working on &rarr;
         </a>
@@ -362,8 +378,8 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
     <section id="projects">
       <h2>Featured Projects</h2>
 
-      <!-- PROJECT 1: Embedded Quarto Leaflet Map -->
-      <div class="card" style="margin-bottom: 2rem;">
+      <!-- PROJECT 1: Tensor Recommendation Algorithm -->
+      <div class="card project-card" data-category="ds" style="margin-bottom: 2rem;">
         <span class="hero-tag" style="background-color: var(--accent-alt);">Magic My Closet!</span>
         <h3>Outfit Recommender using Tensor Decomposition & Low-Rank Approximation </h3>
         <p>
@@ -371,7 +387,7 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
           Skills: Python NumPy, Pandas, TensorLy, JavaScript React, CSS, SQL <br>
           Select a season (1-4) to query the Tucker Tensor Decomposition model and generate top clothing combinations based on low-rank approximation confidence scores.
         </p>
-        <!-- INTERACTIVE WIDGET -->
+ <!-- INTERACTIVE WIDGET -->
   <div class="demo-box" style="margin-top: 1rem; border: 1px solid var(--border-color); padding: 1rem; background: #fafafa;">
     <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem;">
       <label for="season-input" style="font-weight: bold; font-size: 0.9rem;">SELECT SEASON:</label>
@@ -400,24 +416,62 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
        
       </div>
 
+
+        <!-- PROJECT 2: Authorship, ManyBabies Consortium -->
+      <div class="card project-card" data-category="psych" style="margin-bottom: 2rem;">
+        <span class="hero-tag" style="background-color: var(--accent-alt);">ManyBabies 8</span>
+        <h3> Author on Upcoming Registered Report</h3>
+        <p>
+         The ManyBabies consortium aims to address the lack of consistency in data collection and the lack of representation from non-WEIRD populations in child development research by organizing international collaborative investigations into areas of interest in child development. As a member of ManyBabies 8, I sourced 
+         diagnostics localized to different nations, edited the final draft, and reviewed our Qualtrics. I will be building an internal dashboard to track our research collection process. You can read our pre-print in the link below. <br>
+          Skills: Literature Review, Zotero, Research Design, Big Team Science <br> </p>
+  <!-- Native HTML collapsible abstract styled to match the interactive demo box -->
+  <details style="margin-bottom: 1.5rem; border: 1px solid var(--border-color); padding: 0.75rem 1rem; background: #fafafa;">
+    <summary style="font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; color: var(--text-main);">
+      Read Abstract
+    </summary>
+    <p style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #ddd; font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">
+      Digital media use during early childhood is widespread yet unevenly documented globally, with most evidence drawn from Western, Educated, Industrialized, Rich, and Democratic (WEIRD; i.e., Minority World) societies. This registered report examines cross-country and context-specific variation in digital media exposure among children 6-36-months-old. Guided by the Dynamic, Relational, Ecological Approach to Media Effects Research (DREAMER) framework, the ManyBabies8 consortium investigates: (1) age of first direct media use; (2) amount of direct media use and indirect media exposure; (3) social context of media use (joint media engagement, caregiver media disruptions); and (4) caregiver motivations and rule-settingpractices. Caregivers from 58 countries will complete standardized surveys in 2027. Countries will be grouped into empirically derived country-clusters based on country-level indicators. Preregistered linear and logistic mixed-effects regression models will examine differences across country-clusters, accounting for participants nested within countries and family structural characteristics included as covariates. It is hypothesized most children will experience direct use and media exposure before 2-years,and that direct media use, indirect exposure, caregiver practices, and motivations will vary across countries and family contexts. By harmonizing measures across countries, this study will provide the first comprehensive characterization of early childhood direct digital media use and indirect exposure.
+    </p>
+  </details>
+
+  <!-- Action buttons matching your standardized dark block and outline styles -->
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
+    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1" target="_blank" rel="noopener noreferrer" 
+       style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
+      VIEW ON OSF &rarr;
+    </a>
+    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1/download" target="_blank" rel="noopener noreferrer" 
+       style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
+      DOWNLOAD PDF &rarr;
+    </a>
+  </div>
+</div>
+
+    </div>
+
+
       <!-- PROJECT 2 & 3 -->
       <div class="grid-2">
-        <div class="card">
+        <div class="card project-card" data-category="psych">
           <span class="hero-tag">Research Investigation</span>
           <h3>SHINE Clinical Trial</h3>
-          <p> Ran independent project on longitudinal clinical trial data, identifying strongest predictors for parenting styles in families with anxious children.<br>
-            Skills: Analysis Design, Sensitivity Analysis, VIFs, ANOVA, Hypothesis Testing
+          <p> I ran independent project on longitudinal clinical trial data, identifying strongest predictors for parenting styles in families with anxious children.<br>
+            
+            • Automated ingestion & QC: Standardized variable schemas, visit-window mapping, range checks, and discrepancy logs so data issues were flagged before analysis.<br>
+
+            • Analysis-ready datasets: Transformed wide/raw electronic data capture exports into documented, analysis-ready longitudinal tables with full traceability back to source fields.<br>
+
+            • Statistical modeling: Implemented the pre-specified primary and sensitivity analysis scripts (covering missing-data handling, covariate adjustment, and diagnostic checks) with automated table and figure generation.<br>
+            <b>Skills:</b>  Analysis Design, Sensitivity Analysis, VIFs, ANOVA, Hypothesis Testing
           </p>
-          <div class="card-image-wrapper">
-            <img src="clinicaltrial.png" alt="Graph">
-          </div>
         </div>
 
-        <div class="card">
+        <div class="card project-card" data-category="ds">
           <span class="hero-tag">Geospatial Analysis</span>
           <h3>NYC Subsidized Housing and Public Transportation Access</h3>
           <p>
-            Cleaned and joined open source data sets to calculate the distance from nearest subway stop to NYC housing projects with different proportions of low income units.<br>
+            I cleaned and joined open source data sets to calculate the distance from nearest subway stop to NYC housing projects with different proportions of low income units.<br>
             <i>This map displays New York Public Housing projects, sized by the number of units, and color coded by their proportion of low income units. Click on any individual dot to learn about that project. The small grey dots are subway lines. Visually, you can track the transportation accessibility of the projects.</i><br>
             <b>Tools:</b> Python (PANDAS, NumPy, SciPy: KDTree), R (dplyr, tidyverse), HTML (interactive graph elements)
           </p>
@@ -434,12 +488,24 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
   </footer>
 
   <script>
-    function setTheme(themeName) {
-      if (themeName === 'default') {
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', themeName);
+    function filterProjects(category, btnElement) {
+      // Update active state on buttons
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (btnElement) {
+        btnElement.classList.add('active');
       }
+
+      // Filter project cards
+      const projects = document.querySelectorAll('.project-card');
+      projects.forEach(card => {
+        const categories = card.getAttribute('data-category').split(' ');
+        if (category === 'all' || categories.includes(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
     }
   </script>
   <script>
@@ -504,4 +570,3 @@ function runModel() {
 </script>
 </body>
 </html>
-
