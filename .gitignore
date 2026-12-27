@@ -9,3 +9,4 @@ envs/
 *.conda
 __pycache__/
 *.pyc
+ingredients/

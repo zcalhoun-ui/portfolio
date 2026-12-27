@@ -18,7 +18,7 @@
       --text-muted: #444444;
       --border-color: #111111;
       --accent: #5481b6;
-      --accent-alt: #6059d6;
+      --accent-alt: #5481b6;
       --font-display: "Instrument Serif", Georgia, serif;
       --font-body: Georgia, Cambria, "Times New Roman", Times, serif;
     }
@@ -279,12 +279,6 @@
       <a href="#goals">Goals</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <div class="swatch-picker">
-        <span style="font-size: 0.75rem; font-weight:700; margin-right: 0.25rem;">VIEW:</span>
-        <button class="filter-btn active" onclick="filterProjects('all', this)">ALL</button>
-        <button class="filter-btn" onclick="filterProjects('ds', this)">DATA SCIENCE</button>
-        <button class="filter-btn" onclick="filterProjects('psych', this)">PSYCHOLOGY</button>
-      </div>
     </nav>
   </header>
 
@@ -292,7 +286,7 @@
     <!-- HERO -->
     <section class="hero">
       <span class="hero-tag">About Me</span>
-      <p class="hero-title">Quantitative Analysis, Functional Programming & Machine Learning </p>
+      <p class="hero-title">Statistical Modeling, Applied Aglorithms, & Research Software </p>
       <p class="hero-bio">
         I study Statistical & Data Sciences and Psychology at Smith College, graduating in May of 2028. I am passionate about precise statistical modeling and its real world applications, including machine learning. 
         As a research assistant on multiple interdisciplinary projects, I prioritize reproducible statistical pathways built with integrity. In my own work, I enjoy using modeling to capture my own life, such as through a tensor-based algorithm which recommends me outfits from my own closet.
@@ -378,195 +372,252 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
     <section id="projects">
       <h2>Featured Projects</h2>
 
-      <!-- PROJECT 1: Tensor Recommendation Algorithm -->
+
+        <!-- PROJECT 1: Predicting Talarico -->
       <div class="card project-card" data-category="ds" style="margin-bottom: 2rem;">
-        <span class="hero-tag" style="background-color: var(--accent-alt);">Magic My Closet!</span>
-        <h3>Outfit Recommender using Tensor Decomposition & Low-Rank Approximation </h3>
+        <span class="hero-tag" style="background-color: var(--accent-alt);">Predict Talarico (2026) </span>
+        <h3> Logistic regression prediction & classification project</h3>
         <p>
-          I built an outfit recommender using a sparse matrix of 300 existing outfits. The program filters the data set for seasonal appropriateness, and then uses LRA to return the most likely new combinations. Currently building a full-stack web application to display the project. <br>
-          <b>Skills:</b> Python NumPy, Pandas, TensorLy, JavaScript React, CSS, SQL <br>
-          <i> Select a season to query the Tucker Tensor Decomposition model and generate top clothing combinations based on low-rank approximation confidence scores.</i>
+         Using YouGov polling data of 1,253 Texas voters, I built a multiple logistic regression model to predict support for Democratic Senate candidate James Talarico based on demographics and contemporary political issues. I used 5-fold cross-validation and automated stepwise selection (optimizing for AUC) to identify the strongest drivers of vote choice—finding that 2024 presidential vote, views on the local economy, and personal finances mattered most. The final model achieved a 0.927 out-of-sample ROC-AUC on the holdout set, correctly distinguishing Talarico voters from non-Talarico voters 92.7% of the time. <br>
+          <b>Skills:</b> R · End-to-End Model Design · Logistic Regression · Cross-Validation · ROC-AUC · Feature Selection · Quarto<br> </p>
+  <!-- Graph figures 1 |> 2-->
+<!-- Graph figures 1 & 2 -->
+  <div style="display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0;">
+
+    <!-- TOP: Single Featured Image -->
+    <div style="display: flex; justify-content: center;">
+      <img src="assets/eda.png" alt="Exploratory data analysis figure" 
+           style="width: 100%; max-width: 820px; height: auto; object-fit: contain;" />
+    </div>
+
+    <!-- BOTTOM: Text on Left, Image on Right -->
+    <div style="display: flex; gap: 1.5rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 280px; font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">
+        <h4 style="font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.2px; margin-bottom: 0.5rem; color: var(--accent);">
+          Understanding Predictive Power
+        </h4>
+        <p style="margin: 0; color: var(--text-muted);">
+          Figure 1 highlights the two key qualities of a strong predictor:
+          <br><br>
+          1) It must divide voters along party lines. Although data centers are a hot political issue, they were unpopular across all voter groups and did not sway intended vote choice toward Talarico.<br>
+          2) It must have sufficient variation in responses to carry statistical power. On the data center question, so many respondents chose the same option that the remaining categories were too small to influence the model, even where a sharper split existed.
+          <br><br>
+          By contrast, a strong predictor like the economy question is both polarizing and well-distributed, allowing it to clearly distinguish between the two choices.
         </p>
- <!-- INTERACTIVE WIDGET -->
-  <div class="demo-box" style="margin-top: 1rem; border: 1px solid var(--border-color); padding: 1rem; background: #fafafa;">
-    <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem;">
-      <label for="season-input" style="font-weight: bold; font-size: 0.9rem;">SELECT SEASON:</label>
-      <select id="season-input" style="padding: 0.3rem; border: 1px solid var(--border-color); font-family: var(--font-body);">
-        <option value="1">Winter</option>
-        <option value="2">Spring</option>
-        <option value="3">Summer</option>
-        <option value="4">Fall</option>
-      </select>
-      <button onclick="runModel()" style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: none; font-family: var(--font-display); font-size: 1rem; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
-  RUN TENSOR MODEL
-</button>
-
-<!-- MATCHING REPOSITORY BUTTON -->
-<a href="https://github.com/zcalhoun-ui/magicmycloset" target="_blank" rel="noopener noreferrer" 
-   style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: none; font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
-  VIEW REPOSITORY
-</a>
-    </div>
-
-    <!-- OUTPUT TABLE CONTAINER -->
-    <div id="model-output" style="min-height: 180px; overflow-x: auto; background: white; border: 1px solid var(--border-color); padding: 0.5rem;">
-      <p style="color: var(--text-muted); font-style: italic; font-size: 0.85rem;">Select a season number above and click "Run Tensor Model" to display recommendations...</p>
-    </div>
-  </div>
-       
       </div>
 
-
-        <!-- PROJECT 2: Authorship, ManyBabies Consortium -->
-      <div class="card project-card" data-category="psych" style="margin-bottom: 2rem;">
-        <span class="hero-tag" style="background-color: var(--accent-alt);">ManyBabies 8</span>
-        <h3> Author on Upcoming Registered Report</h3>
-        <p>
-         The ManyBabies consortium aims to address the lack of consistency in data collection and the lack of representation from non-WEIRD populations in child development research by organizing international collaborative investigations into areas of interest in child development. As a member of ManyBabies 8, I sourced 
-         diagnostics localized to different nations, edited the final draft, and reviewed our Qualtrics. I will be building an internal dashboard to track our research collection process. You can read our pre-print in the link below. <br>
-          <b>Skills:</b> Literature Review, Zotero, Research Design, Big Team Science, Reproducible Science <br> </p>
-  <!-- Native HTML collapsible abstract styled to match the interactive demo box -->
-  <details style="margin-bottom: 1.5rem; border: 1px solid var(--border-color); padding: 0.75rem 1rem; background: #fafafa;">
-    <summary style="font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; color: var(--text-main);">
-      Read Abstract
-    </summary>
-    <p style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #ddd; font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">
-      Digital media use during early childhood is widespread yet unevenly documented globally, with most evidence drawn from Western, Educated, Industrialized, Rich, and Democratic (WEIRD; i.e., Minority World) societies. This registered report examines cross-country and context-specific variation in digital media exposure among children 6-36-months-old. Guided by the Dynamic, Relational, Ecological Approach to Media Effects Research (DREAMER) framework, the ManyBabies8 consortium investigates: (1) age of first direct media use; (2) amount of direct media use and indirect media exposure; (3) social context of media use (joint media engagement, caregiver media disruptions); and (4) caregiver motivations and rule-settingpractices. Caregivers from 58 countries will complete standardized surveys in 2027. Countries will be grouped into empirically derived country-clusters based on country-level indicators. Preregistered linear and logistic mixed-effects regression models will examine differences across country-clusters, accounting for participants nested within countries and family structural characteristics included as covariates. It is hypothesized most children will experience direct use and media exposure before 2-years,and that direct media use, indirect exposure, caregiver practices, and motivations will vary across countries and family contexts. By harmonizing measures across countries, this study will provide the first comprehensive characterization of early childhood direct digital media use and indirect exposure.
-    </p>
-  </details>
-
-  <!-- Action buttons matching your standardized dark block and outline styles -->
-  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
-    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1" target="_blank" rel="noopener noreferrer" 
-       style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
-      VIEW ON OSF &rarr;
-    </a>
-    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1/download" target="_blank" rel="noopener noreferrer" 
-       style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15; vertical-align: middle;">
-      DOWNLOAD PDF &rarr;
-    </a>
-  </div>
+      <img src="assets/roc.png" alt="ROC curve showing 0.927 AUC" 
+           style="flex: 1; min-width: 280px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain;" />
+    </div>
+        <!-- Buttons -->
+<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
+  <a href="https://github.com/zcalhoun-ui/291_predict_talarico" target="_blank" rel="noopener noreferrer" 
+     style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+    GitHub Repo &rarr;
+  </a>
+  <a href="assets/final_project.pdf" target="_blank" rel="noopener noreferrer" 
+     style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+    Read report &rarr;
+  </a>
 </div>
+  </div>
+  </div>
+</div> <!-- Closes PROJECT 1 card -->
+<!-- PROJECTS 2 & 3: Equal Side-by-Side Grid -->
+<div class="grid-2">
 
-    </div>
+  <!-- PROJECT 2: Tensor Recommendation Algorithm -->
+  <div class="card project-card" data-category="ds">
+    <span class="hero-tag" style="background-color: var(--accent-alt); align-self: flex-start;">Magic My Closet!</span>
+    <h3>Outfit Recommender using Tensor Decomposition &amp; Low-Rank Approximation</h3>
+    <p>
+      I built an outfit recommender using a sparse matrix of 300 existing outfits. The program filters the data set for seasonal appropriateness, and then uses LRA to return the most likely new combinations. Currently building a full-stack web application to display the project. <br>
+      <b>Skills:</b> Python NumPy, Pandas, TensorLy, JavaScript React, CSS, SQL <br>
+      <i>Select a season to query the Tucker Tensor Decomposition model and browse top clothing combinations based on low-rank approximation confidence scores.</i>
+    </p>
 
-
-      <!-- PROJECT 2 & 3 -->
-      <div class="grid-2">
-        <div class="card project-card" data-category="psych">
-          <span class="hero-tag">Research Investigation</span>
-          <h3>SHINE Clinical Trial</h3>
-          <p> I ran independent project on longitudinal clinical trial data, identifying strongest predictors for parenting styles in families with anxious children.<br>
-            
-            • Automated ingestion & QC: Standardized variable schemas, visit-window mapping, range checks, and discrepancy logs so data issues were flagged before analysis.<br>
-
-            • Analysis-ready datasets: Transformed wide/raw electronic data capture exports into documented, analysis-ready longitudinal tables with full traceability back to source fields.<br>
-
-            • Statistical modeling: Implemented the pre-specified primary and sensitivity analysis scripts (covering missing-data handling, covariate adjustment, and diagnostic checks) with automated table and figure generation.<br>
-            <b>Skills:</b>  Analysis Design, Sensitivity Analysis, VIFs, ANOVA, Hypothesis Testing
-          </p>
-        </div>
-
-        <div class="card project-card" data-category="ds">
-          <span class="hero-tag">Geospatial Analysis</span>
-          <h3>NYC Subsidized Housing and Public Transportation Access</h3>
-          <p>
-            I cleaned and joined open source data sets to calculate the distance from nearest subway stop to NYC housing projects with different proportions of low income units.<br>
-            <i>This map displays New York Public Housing projects, sized by the number of units, and color coded by their proportion of low income units. Click on any individual dot to learn about that project. The small grey dots are subway lines. Visually, you can track the transportation accessibility of the projects.</i><br>
-            <b>Tools:</b> Python (PANDAS, NumPy, SciPy: KDTree), R (dplyr, tidyverse), HTML (interactive graph elements)
-          </p>
-          <div class="map-frame-container" style="height: 525px; margin-top: auto;">
-            <iframe src="nyhousing.html" title="NYC Housing & MTA Spatial Map"></iframe>
-          </div>
-        </div>
+    <!-- INTERACTIVE WIDGET -->
+    <div class="demo-box" style="margin-top: auto; border: 1px solid var(--border-color); padding: 1rem; background: #fafafa;">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+        <label for="season-input" style="font-weight: bold; font-size: 0.85rem;">SEASON:</label>
+        <select id="season-input" style="padding: 0.3rem; border: 1px solid var(--border-color); font-family: var(--font-body); flex: 1; min-width: 90px;">
+          <option value="1">Winter</option>
+          <option value="2">Spring</option>
+          <option value="3">Summer</option>
+          <option value="4">Fall</option>
+        </select>
+        <button onclick="runModel()" style="padding: 0.35rem 0.75rem; background: var(--border-color); color: white; border: none; font-family: var(--font-display); font-size: 0.9rem; cursor: pointer; line-height: 1.15;">
+          RUN MODEL
+        </button>
+        <a href="https://github.com/zcalhoun-ui/magicmycloset" target="_blank" rel="noopener noreferrer" 
+           style="padding: 0.35rem 0.75rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 0.9rem; text-decoration: none; text-transform: uppercase; line-height: 1.15;">
+          REPO &rarr;
+        </a>
       </div>
-    </section>
-  </main>
+
+      <div style="display: flex; align-items: stretch; gap: 0.5rem;">
+        <div id="model-output" style="flex: 1; min-height: 210px; background: white; border: 1px solid var(--border-color); padding: 0.85rem; display: flex; flex-direction: column; justify-content: center;">
+          <p style="color: var(--text-muted); font-style: italic; font-size: 0.85rem; margin: 0; text-align: center;">
+            Select a season above and click "Run Model" to display recommendations...
+          </p>
+        </div>
+        <button id="next-outfit-btn" onclick="changeOutfit(1)" disabled aria-label="Next outfit"
+                style="width: 36px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          &#8250;
+        </button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+        <button id="prev-outfit-btn" onclick="changeOutfit(-1)" disabled
+                style="background: none; border: none; color: inherit; cursor: pointer; font-size: 0.8rem; padding: 0; text-decoration: underline;">
+          &larr; Previous
+        </button>
+        <span id="outfit-counter">Outfit 0 / 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3: APA Python Package -->
+  <div class="card project-card" data-category="ds">
+    <span class="hero-tag" style="background-color: var(--accent); align-self: flex-start;">ApalePy</span>
+    <h3>APA-Style Tables &amp; Figures Python Package</h3>
+    <p>
+      I built an installable Python package that automates the conversion of pandas DataFrames and matplotlib objects into publication-ready APA 7th Edition tables and figures. Designed for psychology students and researchers preparing manuscripts, presentations, and posters, the package eliminates tedious manual formatting by structuring descriptive statistics, participant characteristic tables, and standard line, scatter, and bar plots into standardized outputs. Architected around three core classes—for tables, figures, and psychology statistics—plus a shared formatting helper class, ApalePy integrates pandas, python-docx, and matplotlib into a reusable, pip-installable workflow. <br>
+      <b>Skills:</b> Python · Object-Oriented Design · Package Architecture · Pandas · Matplotlib · python-docx · Reproducible Research
+    </p>
+
+      <img src="assets/tables.png" alt="APA style participant characteristic" 
+           style="flex: 1; min-width: 280px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain;" />
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
+      <a href="https://github.com/zcalhoun-ui/ApalePy" target="_blank" rel="noopener noreferrer" 
+         style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+        GitHub Repo &rarr;
+      </a>
+    </div>
+  </div>
+
+</div>
+</section>
+</main>
 
   <footer>
     <p>&copy; 2026 Zenobia Calhoun. Built for GitHub Pages.</p>
   </footer>
 
-  <script>
-    function filterProjects(category, btnElement) {
-      // Update active state on buttons
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      if (btnElement) {
-        btnElement.classList.add('active');
+
+<script>
+  function filterProjects(category, btnElement) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if (btnElement) {
+      btnElement.classList.add('active');
+    }
+
+    const projects = document.querySelectorAll('.project-card');
+    projects.forEach(card => {
+      const categories = card.getAttribute('data-category').split(' ');
+      if (category === 'all' || categories.includes(category)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
       }
+    });
+  }
+</script>
 
-      // Filter project cards
-      const projects = document.querySelectorAll('.project-card');
-      projects.forEach(card => {
-        const categories = card.getAttribute('data-category').split(' ');
-        if (category === 'all' || categories.includes(category)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+<script>
+  let modelData = null;
+  let currentOutfits = [];
+  let currentIndex = 0;
+
+  fetch('./assets/recommendations.json')
+    .then(response => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      modelData = data;
+    })
+    .catch(err => console.error('Error loading assets/recommendations.json:', err));
+
+  function renderOutfit() {
+    const outputContainer = document.getElementById('model-output');
+    const counter = document.getElementById('outfit-counter');
+    const prevBtn = document.getElementById('prev-outfit-btn');
+    const nextBtn = document.getElementById('next-outfit-btn');
+
+    if (!currentOutfits.length) {
+      outputContainer.innerHTML = `<p style="color: var(--text-muted); font-style: italic; font-size: 0.85rem; margin: 0; text-align: center;">No recommendations found for this season.</p>`;
+      counter.textContent = 'Outfit 0 / 0';
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
     }
-  </script>
-  <script>
-let modelData = null;
 
-// Fetch pre-computed recommendations on page load
-fetch('recommendations.json')
-  .then(response => response.json())
-  .then(data => { modelData = data; })
-  .catch(err => console.error('Error loading recommendations.json:', err));
+    const row = currentOutfits[currentIndex];
+    const topVal = row.Top || row.Top_Idx || 'N/A';
+    const bottomVal = row.Bottom || row.Bottom_Idx || 'N/A';
+    const accessoryVal = row.Accessories || row.A_L_Idx || row['A/L'] || row.A_L || 'N/A';
+    const confidenceVal = row.Match_Confidence_Score ?? 'N/A';
 
-function runModel() {
-  const selectedSeason = document.getElementById('season-input').value;
-  const outputContainer = document.getElementById('model-output');
+    outputContainer.innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem; font-family: var(--font-body);">
+        <div style="border-bottom: 1px solid #eee; padding-bottom: 0.4rem;">
+          <span style="display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: bold;">Top</span>
+          <span>${topVal}</span>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding-bottom: 0.4rem;">
+          <span style="display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: bold;">Bottom</span>
+          <span>${bottomVal}</span>
+        </div>
+        <div style="border-bottom: 1px solid #eee; padding-bottom: 0.4rem;">
+          <span style="display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: bold;">Accessories</span>
+          <span>${accessoryVal}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.2rem;">
+          <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: bold;">Confidence Score</span>
+          <span style="font-weight: bold; font-family: var(--font-display); font-size: 1rem;">${confidenceVal}</span>
+        </div>
+      </div>
+    `;
 
-  if (!modelData || !modelData[selectedSeason]) {
-    outputContainer.innerHTML = '<p style="color:red; font-size: 0.85rem;">Error: Model data not loaded. Please ensure recommendations.json is present.</p>';
-    return;
+    counter.textContent = `Outfit ${currentIndex + 1} / ${currentOutfits.length}`;
+    prevBtn.disabled = currentOutfits.length <= 1;
+    nextBtn.disabled = currentOutfits.length <= 1;
   }
 
-  const seasonInfo = modelData[selectedSeason];
-  const results = seasonInfo.results;
-
-  if (results.length === 0) {
-    outputContainer.innerHTML = `<p>No recommendations found for ${seasonInfo.season_name}.</p>`;
-    return;
+  function changeOutfit(direction) {
+    if (!currentOutfits.length) return;
+    currentIndex = (currentIndex + direction + currentOutfits.length) % currentOutfits.length;
+    renderOutfit();
   }
 
-  // Construct styled 2D table dynamically
-  let tableHTML = `
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; font-family: var(--font-body); text-align: left;">
-      <thead>
-        <tr style="border-bottom: 2px solid var(--border-color); background: #f0f0f0;">
-          <th style="padding: 6px; border-right: 1px solid var(--border-color);">Top</th>
-          <th style="padding: 6px; border-right: 1px solid var(--border-color);">Bottom</th>
-          <th style="padding: 6px; border-right: 1px solid var(--border-color);">Accessories</th>
-          <th style="padding: 6px;">Confidence Score</th>
-        </tr>
-      </thead>
-      <tbody>
-  `;
+  function runModel() {
+    const selectedSeason = document.getElementById('season-input').value;
+    const outputContainer = document.getElementById('model-output');
 
-  results.forEach(row => {
-        // Fallback checks for A_L_Idx, Accessories, or A/L keys from JSON
-        const accessoryVal = row.Accessories || row.A_L_Idx || row['A/L'] || row.A_L || 'N/A';
-        const topVal = row.Top || row.Top_Idx || 'N/A';
-        const bottomVal = row.Bottom || row.Bottom_Idx || 'N/A';
-
-        tableHTML += `
-          <tr style="border-bottom: 1px solid #ddd;">
-            <td style="padding: 6px; border-right: 1px solid #ddd;">${topVal}</td>
-            <td style="padding: 6px; border-right: 1px solid #ddd;">${bottomVal}</td>
-            <td style="padding: 6px; border-right: 1px solid #ddd;">${accessoryVal}</td>
-            <td style="padding: 6px; font-weight: bold;">${row.Match_Confidence_Score}</td>
-          </tr>
-        `;
-      });
-
-      tableHTML += `</tbody></table>`;
-      outputContainer.innerHTML = tableHTML;
+    if (!modelData || !modelData[selectedSeason]) {
+      outputContainer.innerHTML = '<p style="color: red; font-size: 0.85rem; margin: 0;">Error: Model data not loaded. Please ensure assets/recommendations.json is present.</p>';
+      return;
     }
+
+    const seasonInfo = modelData[selectedSeason];
+    const results = seasonInfo.results || [];
+
+    if (results.length === 0) {
+      currentOutfits = [];
+      currentIndex = 0;
+      outputContainer.innerHTML = `<p style="font-size: 0.85rem; margin: 0; text-align: center;">No recommendations found for ${seasonInfo.season_name}.</p>`;
+      document.getElementById('outfit-counter').textContent = 'Outfit 0 / 0';
+      document.getElementById('prev-outfit-btn').disabled = true;
+      document.getElementById('next-outfit-btn').disabled = true;
+      return;
+    }
+
+    currentOutfits = results;
+    currentIndex = 0;
+    renderOutfit();
+  }
 </script>
 </body>
 </html>
