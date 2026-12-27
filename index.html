@@ -391,6 +391,7 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
     </div>
 
     <!-- BOTTOM: Text on Left, Image on Right -->
+   <!-- BOTTOM: Text on Left, Image + Buttons on Right -->
     <div style="display: flex; gap: 1.5rem; align-items: center; justify-content: center; flex-wrap: wrap;">
       <div style="flex: 1; min-width: 280px; font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">
         <h4 style="font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.2px; margin-bottom: 0.5rem; color: var(--accent);">
@@ -406,22 +407,27 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
         </p>
       </div>
 
-      <img src="assets/roc.png" alt="ROC curve showing 0.927 AUC" 
-           style="flex: 1; min-width: 280px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain;" />
-    </div>
-        <!-- Buttons -->
-<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
-  <a href="https://github.com/zcalhoun-ui/291_predict_talarico" target="_blank" rel="noopener noreferrer" 
-     style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
-    GitHub Repo &rarr;
-  </a>
-  <a href="assets/final_project.pdf" target="_blank" rel="noopener noreferrer" 
-     style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
-    Read report &rarr;
-  </a>
-</div>
+      <!-- RIGHT COLUMN: Figure 2 + Buttons stacked together -->
+      <!-- RIGHT COLUMN: Figure 2 + Centered Buttons stacked together -->
+<div style="flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+  <img src="assets/roc.png" alt="ROC curve showing 0.927 AUC" 
+       style="width: 100%; aspect-ratio: 16 / 9; object-fit: contain;" />
+
+  <!-- Buttons -->
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%;">
+    <a href="https://github.com/zcalhoun-ui/291_predict_talarico" target="_blank" rel="noopener noreferrer" 
+       style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+      GitHub Repo &rarr;
+    </a>
+    <a href="assets/final_project.pdf" target="_blank" rel="noopener noreferrer" 
+       style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+      Read report &rarr;
+    </a>
   </div>
   </div>
+  </div>
+  </div>
+
 </div> <!-- Closes PROJECT 1 card -->
 <!-- PROJECTS 2 & 3: Equal Side-by-Side Grid -->
 <div class="grid-2">
@@ -449,10 +455,6 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
         <button onclick="runModel()" style="padding: 0.35rem 0.75rem; background: var(--border-color); color: white; border: none; font-family: var(--font-display); font-size: 0.9rem; cursor: pointer; line-height: 1.15;">
           RUN MODEL
         </button>
-        <a href="https://github.com/zcalhoun-ui/magicmycloset" target="_blank" rel="noopener noreferrer" 
-           style="padding: 0.35rem 0.75rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 0.9rem; text-decoration: none; text-transform: uppercase; line-height: 1.15;">
-          REPO &rarr;
-        </a>
       </div>
 
       <div style="display: flex; align-items: stretch; gap: 0.5rem;">
@@ -475,14 +477,22 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
         <span id="outfit-counter">Outfit 0 / 0</span>
       </div>
     </div>
-  </div>
+   <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+    <a href="https://github.com/zcalhoun-ui/magicmycloset" target="_blank" rel="noopener noreferrer" 
+       style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
+      GitHub Repo &rarr;
+     </a>  
+    </div>
+     
+
+   </div>
 
   <!-- PROJECT 3: APA Python Package -->
   <div class="card project-card" data-category="ds">
     <span class="hero-tag" style="background-color: var(--accent); align-self: flex-start;">ApalePy</span>
     <h3>APA-Style Tables &amp; Figures Python Package</h3>
     <p>
-      I built an installable Python package that automates the conversion of pandas DataFrames and matplotlib objects into publication-ready APA 7th Edition tables and figures. Designed for psychology students and researchers preparing manuscripts, presentations, and posters, the package eliminates tedious manual formatting by structuring descriptive statistics, participant characteristic tables, and standard line, scatter, and bar plots into standardized outputs. Architected around three core classes—for tables, figures, and psychology statistics—plus a shared formatting helper class, ApalePy integrates pandas, python-docx, and matplotlib into a reusable, pip-installable workflow. <br>
+      I built an installable Python package that automates the conversion of pandas DataFrames and matplotlib objects into publication-ready APA 7th Edition tables and figures. Designed for psychology students and researchers, the package eliminates tedious manual formatting by structuring descriptive statistics and participant characteristic tables, and converting line, scatter, and bar plots into standardized, exportable outputs. Architected around three core classes—for tables, figures, and psychology statistics—plus a shared formatting helper class, ApalePy integrates pandas, python-docx, and matplotlib into a reusable, pip-installable workflow. <br>
       <b>Skills:</b> Python · Object-Oriented Design · Package Architecture · Pandas · Matplotlib · python-docx · Reproducible Research
     </p>
 
