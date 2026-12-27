@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Science Portfolio | Undergraduate</title>
+  <title>Zenobia Calhoun | Data Science Portfolio </title>
 
   <!-- Google Font: Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,11 +21,6 @@
       --accent-alt: #5481b6;
       --font-display: "Instrument Serif", Georgia, serif;
       --font-body: Georgia, Cambria, "Times New Roman", Times, serif;
-    }
-
-    [data-theme="emerald-amber"] {
-      --accent: #7ac290;
-      --accent-alt: #6059d6;
     }
 
     /* Reset & Base Layout - Strict Flat 2D Aesthetic */
@@ -81,35 +76,6 @@
 
     nav a:hover {
       color: var(--accent);
-    }
-
-    .swatch-picker {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      border: 1px solid var(--border-color);
-      padding: 0.25rem 0.5rem;
-    }
-
-    .filter-btn {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 0.2rem 0.5rem;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--border-color);
-      color: #ffffff;
-    }
-
-    /* Hide filtered elements smoothly */
-    .project-card.hidden {
-      display: none !important;
     }
 
     main {
@@ -178,6 +144,15 @@
       max-width: 800px;
       margin-bottom: 1.5rem;
     }
+    h3 a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h3 a:hover {
+  color: var(--text-main);
+}
 
     /* Grids & Cards */
     .grid-2 {
@@ -197,22 +172,6 @@
 
     #projects .grid-2 .card {
       min-height: 600px;
-    }
-
-    .card-image-wrapper {
-      width: 100%;
-      height: 260px;
-      margin-top: auto;
-      border: 1px solid var(--border-color);
-      background: #f0f0f0;
-      overflow: hidden;
-    }
-
-    .card-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
     }
 
     .skills-list {
@@ -261,6 +220,22 @@
       border: 1px solid #ccc;
     }
 
+    pre.code-box {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0 1rem;
+  overflow-x: auto;
+  font-size: 0.80rem;
+  line-height: 1.45;
+}
+
+pre.code-box code {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
     footer {
       border-top: 2px solid var(--border-color);
       padding: 2rem;
@@ -276,7 +251,7 @@
   <header>
     <div class="logo">Zenobia Calhoun | Statistics & Data Science</div>
     <nav>
-      <a href="#goals">Goals</a>
+      <a href="#goals">Academics</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
     </nav>
@@ -286,10 +261,11 @@
     <!-- HERO -->
     <section class="hero">
       <span class="hero-tag">About Me</span>
-      <p class="hero-title">Statistical Modeling, Applied Aglorithms, & Research Software </p>
+      <p class="hero-title">Statistical Modeling, Applied Algorithms, & Research Software </p>
       <p class="hero-bio">
         I study Statistical & Data Sciences and Psychology at Smith College, graduating in May of 2028. I am passionate about precise statistical modeling and its real world applications, including machine learning. 
         As a research assistant on multiple interdisciplinary projects, I prioritize reproducible statistical pathways built with integrity. In my own work, I enjoy using modeling to capture my own life, such as through a tensor-based algorithm which recommends me outfits from my own closet.
+        I am seeking Summer 2027 data science internships applying statistical modeling and computational methods to complex, real-world datasets.
       </p>
 
       <!-- SOCIAL / CONTACT LINKS -->
@@ -302,8 +278,12 @@
            style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--accent); color: #ffffff; font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: opacity 0.2s;">
           LinkedIn &rarr;
         </a>
+         <a href="https://linkedin.com/in/zenobia-calhoun" target="_blank" rel="noopener noreferrer" 
+           style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: opacity 0.2s;">
+          Resume &rarr;
+        </a>
         <a href="https://github.com/zcalhoun-ui/ApalePy" target="_blank" rel="noopener noreferrer" 
-           style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s;">
+           style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid var(--border-color); background: var(--accent); color: #ffffff; font-family: var(--font-display); font-size: 1.15rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s;">
           Currently working on &rarr;
         </a>
       </div>
@@ -311,7 +291,7 @@
 
     <!-- GOALS -->
     <section id="goals">
-      <h2>Academic & Career Goals</h2>
+      <h2>Academic & Research Experience</h2>
       <div class="grid-2">
         <div class="card">
          <h3 style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
@@ -322,10 +302,27 @@
 Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Programming for Data Science in Python (SDS 270)</p>
         </div>
         <div class="card">
-          <h3>Long-Term Vision</h3>
-          <p>I will leverage advanced statistical modeling and computational research methods to 
-            analyze complex human behavior and high-dimensional datasets; I will build data-informed solutions in 
-            for interdisciplinary environments.</p>
+                  <h3 style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+  <span> Featured Research </span>
+  <a href="https://manybabies.org/MB8/" target="_blank" rel="noopener noreferrer"
+     style="color: var(--text-main); text-decoration: underline; text-underline-offset: 3px;">
+    MB8 &rarr;
+  </a>
+  </h3>
+          <p>Contributing author on a 58-country consortium study documenting early-childhood digital media use using preregistered linear and logistic mixed-effects models. I sourced localized diagnostic instruments, reviewed the Qualtrics survey pipeline, and edited the final manuscript. </p>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+    <b>Skills:</b> Research Design · Survey Pipelines (Qualtrics) · Reproducible Science · Cross-Cultural Harmonization
+  </p>
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
+    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1" target="_blank" rel="noopener noreferrer"
+       style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; line-height: 1.15;">
+      View Preprint &rarr;
+    </a>
+    <a href="https://osf.io/preprints/psyarxiv/fcpej_v1/download" target="_blank" rel="noopener noreferrer"
+       style="padding: 0.35rem 0.8rem; background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; line-height: 1.15;">
+      Download PDF &rarr;
+    </a>
+  </div>
         </div>
       </div>
     </section>
@@ -340,16 +337,16 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
             <li>Python</li>
             <li>NumPy</li>
             <li>SciPy</li>
-            <li>PANDAS </li>
-            <li> matplotlib </li>
+            <li>Pandas </li>
+            <li> Matplotlib </li>
             <li> Git/GitHub </li>
             <li>R </li>
             <li>SQL</li>
             <li>Bash</li>
             <li>HTML</li>
             <li>CSS</li>
-            <li>JavaScript React </li>
-            <li>MatLab </li>
+            <li>React (JavaScript)</li>
+            <li>MATLAB </li>
 
           </ul>
         </div>
@@ -361,7 +358,7 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
             <li>Data Wrangling</li>
             <li> Repository Management </li>
             <li>Data Visualizations </li>
-            <li>Developmental Pipeline </li>
+            <li>Reproducible Pipelines </li>
             <li>Scientific Communication </li>
           </ul>
         </div>
@@ -382,8 +379,7 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
           <b>Skills:</b> R · End-to-End Model Design · Logistic Regression · Cross-Validation · ROC-AUC · Feature Selection · Quarto<br> </p>
   <!-- Graph figures 1 |> 2-->
 <!-- Graph figures 1 & 2 -->
-  <div style="display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0;">
-
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
     <!-- TOP: Single Featured Image -->
     <div style="display: flex; justify-content: center;">
       <img src="assets/eda.png" alt="Exploratory data analysis figure" 
@@ -437,8 +433,8 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
     <span class="hero-tag" style="background-color: var(--accent-alt); align-self: flex-start;">Magic My Closet!</span>
     <h3>Outfit Recommender using Tensor Decomposition &amp; Low-Rank Approximation</h3>
     <p>
-      I built an outfit recommender using a sparse matrix of 300 of my own outfits. The program filters the data set for seasonal appropriateness, and then uses LRA to return the most likely new combinations. Currently building a full-stack web application to display the project. <br>
-      <b>Skills:</b> Python NumPy, Pandas, TensorLy, JavaScript React, CSS, SQL <br>
+      I built an outfit recommender using a sparse matrix of 300 of my own outfits. It encodes seasonally filtered outfits into a 3D binary tensor (Top x Bottom x Accessories/Layers), applies Tucker decomposition with SVD initialization (rank=[12, 15, 20]) to reconstruct the tensor via low-rank approximation, and ranks the top six unseen combinations by their reconstructed score as a match confidence score. <br>
+      <b>Skills:</b> Python · NumPy · Pandas · TensorLy · SQLite · Recommendation Systems · Tensor Decomposition · Low-Rank Approximation · Sparse Data Modeling <br>
       <i>Select a season to query the Tucker Tensor Decomposition model and browse top clothing combinations based on low-rank approximation confidence scores.</i>
     </p>
 
@@ -492,12 +488,21 @@ Introduction to Computer Science (CSC 110), Multiple Regression (SDS 291), Progr
     <span class="hero-tag" style="background-color: var(--accent); align-self: flex-start;">ApalePy</span>
     <h3>APA-Style Tables &amp; Figures Python Package</h3>
     <p>
-      I built an installable Python package that automates the conversion of pandas DataFrames and matplotlib objects into publication-ready APA 7th Edition tables and figures. Designed for psychology students and researchers, the package eliminates tedious manual formatting by structuring descriptive statistics and participant characteristic tables, and converting line, scatter, and bar plots into standardized, exportable outputs. Architected around three core classes—for tables, figures, and psychology statistics—plus a shared formatting helper class, ApalePy integrates pandas, python-docx, and matplotlib into a reusable, pip-installable workflow. <br>
-      <b>Skills:</b> Python · Object-Oriented Design · Package Architecture · Pandas · Matplotlib · python-docx · Reproducible Research
+      I built an installable Python package "ApalePy" that automates the conversion of pandas DataFrames and 
+      matplotlib objects into publication-ready APA 7th Edition tables and figures. I was inspired by my own work as a psychology student to increase efficiency by eliminating tedious formatting time. Through three classes  (stats, tables, 
+      and figures) it can calculate two table styles from a raw CSV, and format any existing DataFrame or Matplotlib
+      object into an easily exportable .docx or .jpg in a saved directory. <br>
+      <b>Skills:</b> Python · Pandas · Matplotlib · python-docx · Object-Oriented Design · Package Architecture · Reproducible Research
+    <i> Below is all the code needed to generate a fully formatted table from a CSV file.</i> 
     </p>
+    <pre class="code-box"><code>from ApalePy.tables import Tables
+sleep_df = pd.read_csv("sleep.csv")
+tbl = Tables(sleep_df, dropNA=True)
+apa_part = tbl.apa_participants("Gender", "Sleep Disorder")
+tbl.to_docx(apa_part, filename = "sleep_parts.docx", title="Kaggle Sleep Participant Characteristics")</code></pre>
 
       <img src="assets/tables.png" alt="APA style participant characteristic" 
-           style="flex: 1; min-width: 280px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain;" />
+          style="width: 100%; max-height: 220px; height: auto; object-fit: contain; margin: 0.25rem 0 1rem;" />
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: auto;">
       <a href="https://github.com/zcalhoun-ui/ApalePy" target="_blank" rel="noopener noreferrer" 
          style="padding: 0.35rem 0.8rem; background: var(--border-color); color: white; border: 2px solid var(--border-color); font-family: var(--font-display); font-size: 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: inline-block; line-height: 1.15;">
